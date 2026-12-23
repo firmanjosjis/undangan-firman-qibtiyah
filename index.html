@@ -601,13 +601,7 @@ async function syncWishesFromSheet() {
     }
 }
 
-renderWishes();
-syncWishesFromSheet();
 
-    } catch (err) {
-        // Tetap pakai cache localStorage kalau jaringan gagal / offline
-    }
-}
 
             renderWishes();
             syncWishesFromSheet();
@@ -627,6 +621,7 @@ syncWishesFromSheet();
                     showToast('Ucapan berhasil dihapus.');
                 }
             });
+
 
             rsvpForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
