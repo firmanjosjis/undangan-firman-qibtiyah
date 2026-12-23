@@ -545,28 +545,53 @@
                 div.textContent = str;
                 return div.innerHTML;
             }
-            function renderWishes() {
-                const wishes = loadWishes();
-                wishesCount.textContent = wishes.length;
-                wishesList.innerHTML = wishes.map(w => {
-                    const badgeClass = w.status === 'Hadir'
-                        ? 'bg-emerald-900/60 text-emerald-300 border-emerald-500/40'
-                        : w.status === 'Masih Ragu'
-                            ? 'bg-amber-900/60 text-amber-300 border-amber-500/40'
-                            : 'bg-rose-900/60 text-rose-300 border-rose-500/40';
-                    return `
-                        <div class="bg-obsidian/80 border border-goldmid/20 rounded-2xl p-4">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                                <span class="font-semibold text-sm text-goldlight">${escapeHTML(w.name)}</span>
-                                <span class="text-[10px] px-2.5 py-0.5 rounded-full border ${badgeClass}">${escapeHTML(w.status)}</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">${escapeHTML(w.message)}</p>
-                            <p class="text-[10px] text-neutral-500 mt-2">${escapeHTML(w.time || '')}</p>
-                        </div>
-                    `;
-                }).join('');
-            }
+function renderWishes() {
+    const wishes = loadWishes();
+    wishesCount.textContent = wishes.length;
+    wishesList.innerHTML = wishes.map((w, idx) => {
+        const badgeClass = w.status === 'Hadir'
+            ? 'bg-emerald-900/60 text-emerald-300 border-emerald-500/40'
+            : w.status === 'Masih Ragu'
+                ? 'bg-amber-900/60 text-amber-300 border-amber-500/40'
+                : 'bg-rose-900/60 text-rose-300 border-rose-500/40';
+
+        const deleteBtn = isAdmin
+            ? `<button type="button" data-delete-wish="${idx}" class="btn-delete-wish text-[10px] text-rose-300 hover:text-rose-200 border border-rose-500/30 hover:bg-rose-950/60 px-2 py-0.5 rounded-full cursor-pointer transition">Hapus</button>`
+            : '';
+
+        return `
+            <div class="bg-obsidian/80 border border-goldmid/20 rounded-2xl p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <span class="font-semibold text-sm text-goldlight">${escapeHTML(w.name)}</span>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] px-2.5 py-0.5 rounded-full border ${badgeClass}">${escapeHTML(w.status)}</span>
+                        ${deleteBtn}
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">${escapeHTML(w.message)}</p>
+                <p class="text-[10px] text-neutral-500 mt-2">${escapeHTML(w.time || '')}</p>
+            </div>
+        `;
+    }).join('');
+}
             renderWishes();
+renderWishes();
+
+wishesList.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn-delete-wish');
+    if (!btn || !isAdmin) return;
+
+    const idx = Number(btn.getAttribute('data-delete-wish'));
+    const wishes = loadWishes();
+    if (Number.isNaN(idx) || !wishes[idx]) return;
+
+    if (confirm(`Hapus ucapan dari "${wishes[idx].name}" di browser ini?`)) {
+        wishes.splice(idx, 1);
+        saveWishes(wishes);
+        renderWishes();
+        showToast('Ucapan berhasil dihapus.');
+    }
+});
 
             rsvpForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
