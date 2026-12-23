@@ -4,13 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Wedding & Ngunduh Mantu - Firman & Qibtiyah</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cinzel, Great Vibes, Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
@@ -36,34 +33,27 @@
     </script>
 
     <style>
-        /* Base Luxury Theme Styles */
         body {
             background-color: #0b0b0d;
             color: #e8e2d5;
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
         }
-
-        /* Subtle Dark Marble & Geometric Pattern Background */
         .bg-luxury-pattern {
             background-color: #0b0b0d;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
                 radial-gradient(circle at 80% 80%, rgba(170, 124, 17, 0.07) 0%, transparent 45%),
                 linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
         }
-
-        /* Metallic Gold Text Gradient */
         .text-gold-gradient {
             background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 45%, #aa7c11 85%, #f3e5ab 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
-        /* Metallic Gold Button */
         .btn-gold {
             background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
             color: #0b0b0d;
@@ -75,82 +65,43 @@
             box-shadow: 0 6px 28px rgba(212, 175, 55, 0.55);
             filter: brightness(1.06);
         }
-        .btn-gold:active {
-            transform: translateY(0);
-        }
-
-        /* Luxury Gold Border Card */
+        .btn-gold:active { transform: translateY(0); }
         .gold-card {
             background: linear-gradient(160deg, rgba(26, 26, 32, 0.92) 0%, rgba(16, 16, 20, 0.96) 100%);
             border: 1px solid rgba(212, 175, 55, 0.28);
             box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 229, 171, 0.12);
         }
-
-        /* Smooth Reveal Animations */
         .fade-up {
             opacity: 0;
             transform: translateY(24px);
             transition: opacity 0.8s ease-out, transform 0.8s ease-out;
         }
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Cover Screen Transition */
-        #cover-screen {
-            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.9s ease;
-        }
-        #cover-screen.opened {
-            transform: translateY(-100%);
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        /* Floating Particles / Shimmer */
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        #cover-screen { transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.9s ease; }
+        #cover-screen.opened { transform: translateY(-100%); opacity: 0; pointer-events: none; }
         @keyframes pulse-glow {
             0%, 100% { box-shadow: 0 0 18px rgba(212, 175, 55, 0.3); }
             50% { box-shadow: 0 0 32px rgba(212, 175, 55, 0.6); }
         }
-        .glow-pulse {
-            animation: pulse-glow 3s infinite;
-        }
-
+        .glow-pulse { animation: pulse-glow 3s infinite; }
         @keyframes float-slow {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-6px); }
         }
-        .float-slow {
-            animation: float-slow 5s ease-in-out infinite;
-        }
-
-        /* Vinyl Music Disc Spin Animation */
+        .float-slow { animation: float-slow 5s ease-in-out infinite; }
         @keyframes spin-slow {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
-        .vinyl-spinning {
-            animation: spin-slow 4s linear infinite;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0b0b0d;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #aa7c11, #d4af37);
-            border-radius: 10px;
-        }
+        .vinyl-spinning { animation: spin-slow 4s linear infinite; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0b0d; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #aa7c11, #d4af37); border-radius: 10px; }
     </style>
 </head>
 <body class="bg-luxury-pattern min-h-screen antialiased selection:bg-goldmid selection:text-obsidian">
 
-    <!-- ==================== OPENING COVER SCREEN (LOCK SCREEN) ==================== -->
     <div id="cover-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-obsidian px-5 py-8 text-center overflow-y-auto">
-        <!-- Decorative Corner SVG Ornaments -->
         <svg class="fixed top-4 left-4 w-20 h-20 sm:w-28 sm:h-28 text-goldmid/50 pointer-events-none" viewBox="0 0 100 100" fill="none">
             <path d="M5 95V15C5 9.477 9.477 5 15 5H95" stroke="currentColor" stroke-width="1.5"/>
             <path d="M12 75V22C12 16.477 16.477 12 22 12H75" stroke="currentColor" stroke-width="0.8"/>
@@ -172,30 +123,23 @@
             <circle cx="15" cy="15" r="3" fill="currentColor"/>
         </svg>
 
-        <!-- Radial Ambient Light -->
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.12)_0%,transparent_65%)] pointer-events-none"></div>
 
         <div class="relative z-10 max-w-md w-full mx-auto flex flex-col items-center">
             <p class="font-seriflux tracking-[0.3em] text-xs sm:text-sm text-goldlight/80 uppercase mb-3">
                 The Wedding & Ngunduh Mantu
             </p>
-
-            <!-- Monogram Crest SVG -->
             <div class="w-20 h-20 mb-4 flex items-center justify-center rounded-full border border-goldmid/50 bg-charcoal/70 shadow-lg float-slow">
                 <span class="font-script text-3xl text-gold-gradient pt-1 pr-1">F&Q</span>
             </div>
-
             <h1 class="font-script text-5xl sm:text-7xl text-gold-gradient leading-tight py-2 drop-shadow-md">
                 Firman & Qibtiyah
             </h1>
-
             <div class="flex items-center justify-center gap-3 my-4 w-full max-w-[240px]">
                 <div class="h-px flex-1 bg-gradient-to-r from-transparent to-goldmid"></div>
                 <span class="font-seriflux text-sm tracking-[0.25em] text-goldlight">05 . 01 . 2027</span>
                 <div class="h-px flex-1 bg-gradient-to-l from-transparent to-goldmid"></div>
             </div>
-
-            <!-- Dynamic Guest Name Card -->
             <div class="gold-card rounded-2xl px-6 py-5 mt-6 mb-8 w-full max-w-sm">
                 <p class="text-xs tracking-widest uppercase text-goldlight/70 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i</p>
                 <h2 id="cover-guest-name" class="text-xl sm:text-2xl font-seriflux font-semibold text-gold-gradient break-words">
@@ -205,7 +149,6 @@
                     Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di acara kami.
                 </p>
             </div>
-
             <button id="btn-open-invitation" class="btn-gold glow-pulse font-seriflux font-semibold tracking-widest text-sm uppercase px-8 py-4 rounded-full flex items-center gap-3 cursor-pointer">
                 <i class="fa-regular fa-envelope-open text-base"></i>
                 <span>Buka Undangan</span>
@@ -213,12 +156,8 @@
         </div>
     </div>
 
-    <!-- ==================== MAIN INVITATION CONTENT ==================== -->
     <main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 pb-28 pt-8 relative">
-
-        <!-- HERO SECTION -->
         <section class="gold-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden fade-up visible">
-            <!-- Top Divider Ornament -->
             <div class="flex items-center justify-center gap-2 mb-6 text-goldmid/70">
                 <div class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-goldmid"></div>
                 <i class="fa-solid fa-diamond text-[8px]"></i>
@@ -226,7 +165,6 @@
                 <i class="fa-solid fa-diamond text-[8px]"></i>
                 <div class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-goldmid"></div>
             </div>
-
             <p class="font-seriflux tracking-[0.28em] text-xs sm:text-sm text-goldlight uppercase mb-2">
                 Assalamu'alaikum Warahmatullahi Wabarakatuh
             </p>
@@ -234,49 +172,34 @@
                 Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan acara <strong class="text-goldlight">Pernikahan & Ngunduh Mantu</strong> putra-putri kami:
             </p>
 
-            <!-- Couple Names Framed -->
             <div class="space-y-6 my-8">
-                <!-- Groom -->
                 <div class="p-4 rounded-2xl bg-obsidian/50 border border-goldmid/20">
                     <p class="text-[11px] uppercase tracking-[0.25em] text-goldmid mb-1">Mempelai Pria</p>
-                    <h2 class="font-script text-4xl sm:text-5xl text-gold-gradient leading-snug">
-                        Firman Alifuddin
-                    </h2>
-                    <p class="font-seriflux text-sm sm:text-base text-goldlight tracking-wider mt-1">
-                        Firman Alifuddin, S.Pd.
-                    </p>
+                    <h2 class="font-script text-4xl sm:text-5xl text-gold-gradient leading-snug">Firman Alifuddin</h2>
+                    <p class="font-seriflux text-sm sm:text-base text-goldlight tracking-wider mt-1">Firman Alifuddin, S.Pd.</p>
                     <p class="text-xs sm:text-sm text-neutral-300 mt-2 leading-relaxed">
                         Putra Pertama Bpk. Ahsanut Taqwim, S.Pd.I &amp; Ibu Miftachul Jannah
                     </p>
                 </div>
 
-                <!-- Ampersand -->
                 <div class="flex items-center justify-center gap-4">
                     <div class="h-px w-16 bg-gradient-to-r from-transparent to-goldmid/60"></div>
                     <span class="font-script text-5xl text-gold-gradient">&</span>
                     <div class="h-px w-16 bg-gradient-to-l from-transparent to-goldmid/60"></div>
                 </div>
 
-                <!-- Bride -->
                 <div class="p-4 rounded-2xl bg-obsidian/50 border border-goldmid/20">
                     <p class="text-[11px] uppercase tracking-[0.25em] text-goldmid mb-1">Mempelai Wanita</p>
-                    <h2 class="font-script text-4xl sm:text-5xl text-gold-gradient leading-snug">
-                        Siti Mariatul Qibtiyah
-                    </h2>
-                    <p class="font-seriflux text-sm sm:text-base text-goldlight tracking-wider mt-1">
-                        Siti Mariatul Qibtiyah, S.Pd.
-                    </p>
+                    <h2 class="font-script text-4xl sm:text-5xl text-gold-gradient leading-snug">Siti Mariatul Qibtiyah</h2>
+                    <p class="font-seriflux text-sm sm:text-base text-goldlight tracking-wider mt-1">Siti Mariatul Qibtiyah, S.Pd.</p>
                     <p class="text-xs sm:text-sm text-neutral-300 mt-2 leading-relaxed">
                         Putri ke-2 Bpk. Slamet Budi Santoso dan Ibu Siti Khotifah
                     </p>
                 </div>
             </div>
 
-            <!-- Live Countdown Timer -->
             <div class="mt-10 pt-8 border-t border-goldmid/20">
-                <p class="font-seriflux tracking-[0.25em] text-xs uppercase text-goldlight mb-5">
-                    Menuju Hari Bahagia
-                </p>
+                <p class="font-seriflux tracking-[0.25em] text-xs uppercase text-goldlight mb-5">Menuju Hari Bahagia</p>
                 <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
                     <div class="bg-obsidian/80 border border-goldmid/30 rounded-2xl py-3 px-2">
                         <div id="cd-days" class="font-seriflux text-2xl sm:text-3xl font-bold text-gold-gradient">00</div>
@@ -295,8 +218,6 @@
                         <div class="text-[10px] sm:text-xs text-neutral-400 uppercase tracking-wider mt-1">Detik</div>
                     </div>
                 </div>
-
-                <!-- Save to Calendar Button -->
                 <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
                     <button id="btn-save-calendar" class="btn-gold text-xs sm:text-sm font-semibold tracking-wider uppercase px-6 py-3 rounded-full inline-flex items-center gap-2 cursor-pointer">
                         <i class="fa-regular fa-calendar-plus"></i>
@@ -306,90 +227,60 @@
             </div>
         </section>
 
-        <!-- AMPLOP DIGITAL SECTION -->
         <section class="gold-card rounded-3xl p-6 sm:p-10 text-center my-8 fade-up">
             <p class="font-seriflux tracking-[0.25em] text-xs uppercase text-goldmid mb-2">Tanda Kasih</p>
-            <h3 class="font-script text-4xl sm:text-5xl text-gold-gradient mb-3">
-                Amplop Digital
-            </h3>
+            <h3 class="font-script text-4xl sm:text-5xl text-gold-gradient mb-3">Amplop Digital</h3>
             <p class="text-xs sm:text-sm text-neutral-300 max-w-md mx-auto leading-relaxed mb-8">
                 Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara cashless melalui rekening berikut:
             </p>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-                <!-- ShopeePay Card -->
-                <div class="bg-obsidian/80 border border-goldmid/30 rounded-2xl p-5 flex flex-col justify-between gap-4 relative overflow-hidden">
+                <div class="bg-obsidian/80 border border-goldmid/30 rounded-2xl p-5 flex flex-col justify-between gap-4">
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <span class="inline-flex items-center gap-2 text-xs font-seriflux font-semibold tracking-wider uppercase text-goldlight">
-                                <i class="fa-solid fa-wallet text-goldmid"></i>
-                                ShopeePay
+                                <i class="fa-solid fa-wallet text-goldmid"></i> ShopeePay
                             </span>
                             <span class="text-[10px] uppercase tracking-widest text-goldmid/80 border border-goldmid/30 px-2 py-0.5 rounded-full">E-Wallet</span>
                         </div>
-                        <p class="font-seriflux text-xl sm:text-2xl font-bold text-gold-gradient tracking-wider break-all">
-                            085186813378
-                        </p>
-                        <p class="text-xs text-neutral-300 mt-1">
-                            a.n. <strong class="text-goldlight font-medium">Firman Alifuddin</strong>
-                        </p>
+                        <p class="font-seriflux text-xl sm:text-2xl font-bold text-gold-gradient tracking-wider break-all">085186813378</p>
+                        <p class="text-xs text-neutral-300 mt-1">a.n. <strong class="text-goldlight font-medium">Firman Alifuddin</strong></p>
                     </div>
-                    <button type="button" data-copy="085186813378"
-                            class="btn-copy-gift w-full bg-goldmid/15 hover:bg-goldmid/25 border border-goldmid/40 text-goldlight text-xs font-semibold uppercase tracking-wider py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
-                        <i class="fa-regular fa-copy"></i>
-                        <span>Salin Nomor</span>
+                    <button type="button" data-copy="085186813378" class="btn-copy-gift w-full bg-goldmid/15 hover:bg-goldmid/25 border border-goldmid/40 text-goldlight text-xs font-semibold uppercase tracking-wider py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
+                        <i class="fa-regular fa-copy"></i> <span>Salin Nomor</span>
                     </button>
                 </div>
-
-                <!-- SeaBank Card -->
-                <div class="bg-obsidian/80 border border-goldmid/30 rounded-2xl p-5 flex flex-col justify-between gap-4 relative overflow-hidden">
+                <div class="bg-obsidian/80 border border-goldmid/30 rounded-2xl p-5 flex flex-col justify-between gap-4">
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <span class="inline-flex items-center gap-2 text-xs font-seriflux font-semibold tracking-wider uppercase text-goldlight">
-                                <i class="fa-solid fa-building-columns text-goldmid"></i>
-                                SeaBank
+                                <i class="fa-solid fa-building-columns text-goldmid"></i> SeaBank
                             </span>
                             <span class="text-[10px] uppercase tracking-widest text-goldmid/80 border border-goldmid/30 px-2 py-0.5 rounded-full">Transfer Bank</span>
                         </div>
-                        <p class="font-seriflux text-xl sm:text-2xl font-bold text-gold-gradient tracking-wider break-all">
-                            9010 0590 5519
-                        </p>
-                        <p class="text-xs text-neutral-300 mt-1">
-                            a.n. <strong class="text-goldlight font-medium">Firman Alifuddin</strong>
-                        </p>
+                        <p class="font-seriflux text-xl sm:text-2xl font-bold text-gold-gradient tracking-wider break-all">9010 0590 5519</p>
+                        <p class="text-xs text-neutral-300 mt-1">a.n. <strong class="text-goldlight font-medium">Firman Alifuddin</strong></p>
                     </div>
-                    <button type="button" data-copy="901005905519"
-                            class="btn-copy-gift w-full bg-goldmid/15 hover:bg-goldmid/25 border border-goldmid/40 text-goldlight text-xs font-semibold uppercase tracking-wider py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
-                        <i class="fa-regular fa-copy"></i>
-                        <span>Salin Nomor</span>
+                    <button type="button" data-copy="901005905519" class="btn-copy-gift w-full bg-goldmid/15 hover:bg-goldmid/25 border border-goldmid/40 text-goldlight text-xs font-semibold uppercase tracking-wider py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
+                        <i class="fa-regular fa-copy"></i> <span>Salin Nomor</span>
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- RSVP & UCAPAN DOA SECTION -->
         <section class="gold-card rounded-3xl p-6 sm:p-10 my-8 fade-up">
             <div class="text-center mb-6">
                 <p class="font-seriflux tracking-[0.25em] text-xs uppercase text-goldmid mb-2">Konfirmasi & Doa</p>
-                <h3 class="font-script text-4xl sm:text-5xl text-gold-gradient">
-                    RSVP & Ucapan Doa
-                </h3>
-                <p class="text-xs sm:text-sm text-neutral-400 mt-2">
-                    Berikan doa terbaik Anda untuk kedua mempelai dan konfirmasi kehadiran Anda.
-                </p>
+                <h3 class="font-script text-4xl sm:text-5xl text-gold-gradient">RSVP & Ucapan Doa</h3>
+                <p class="text-xs sm:text-sm text-neutral-400 mt-2">Berikan doa terbaik Anda untuk kedua mempelai dan konfirmasi kehadiran Anda.</p>
             </div>
-
-            <!-- Form -->
             <form id="rsvp-form" class="space-y-4 mb-8">
                 <div>
                     <label for="rsvp-name" class="block text-xs font-medium text-goldlight mb-1.5 uppercase tracking-wider">Nama Anda</label>
-                    <input type="text" id="rsvp-name" required placeholder="Masukkan nama lengkap Anda"
-                           class="w-full bg-obsidian border border-goldmid/30 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-goldlight transition">
+                    <input type="text" id="rsvp-name" required placeholder="Masukkan nama lengkap Anda" class="w-full bg-obsidian border border-goldmid/30 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-goldlight transition">
                 </div>
                 <div>
                     <label for="rsvp-status" class="block text-xs font-medium text-goldlight mb-1.5 uppercase tracking-wider">Konfirmasi Kehadiran</label>
-                    <select id="rsvp-status" required
-                            class="w-full bg-obsidian border border-goldmid/30 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-goldlight transition">
+                    <select id="rsvp-status" required class="w-full bg-obsidian border border-goldmid/30 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-goldlight transition">
                         <option value="Hadir">InsyaAllah Hadir</option>
                         <option value="Masih Ragu">Masih Ragu</option>
                         <option value="Berhalangan Hadir">Berhalangan Hadir</option>
@@ -397,52 +288,34 @@
                 </div>
                 <div>
                     <label for="rsvp-message" class="block text-xs font-medium text-goldlight mb-1.5 uppercase tracking-wider">Ucapan & Doa</label>
-                    <textarea id="rsvp-message" rows="3" required placeholder="Tuliskan doa dan ucapan hangat untuk Firman & Qibtiyah..."
-                              class="w-full bg-obsidian border border-goldmid/30 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-goldlight transition resize-none"></textarea>
+                    <textarea id="rsvp-message" rows="3" required placeholder="Tuliskan doa dan ucapan hangat untuk Firman & Qibtiyah..." class="w-full bg-obsidian border border-goldmid/30 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-goldlight transition resize-none"></textarea>
                 </div>
                 <button type="submit" class="w-full btn-gold font-semibold text-sm tracking-wider uppercase py-3.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
-                    <i class="fa-regular fa-paper-plane"></i>
-                    <span>Kirim Ucapan & Konfirmasi</span>
+                    <i class="fa-regular fa-paper-plane"></i> <span>Kirim Ucapan & Konfirmasi</span>
                 </button>
             </form>
-
-            <!-- Wishes List -->
             <div class="border-t border-goldmid/20 pt-6">
                 <div class="flex items-center justify-between mb-4">
-                    <h4 class="font-seriflux text-sm uppercase tracking-wider text-goldlight">
-                        Untaian Doa (<span id="wishes-count">0</span>)
-                    </h4>
+                    <h4 class="font-seriflux text-sm uppercase tracking-wider text-goldlight">Untaian Doa (<span id="wishes-count">0</span>)</h4>
                 </div>
-                <div id="wishes-list" class="space-y-3 max-h-80 overflow-y-auto pr-1">
-                    <!-- Rendered via JS -->
-                </div>
+                <div id="wishes-list" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
             </div>
         </section>
 
-        <!-- CLOSING FOOTER -->
         <footer class="text-center py-8 px-4 fade-up">
             <p class="text-xs sm:text-sm text-neutral-300 max-w-md mx-auto leading-relaxed mb-4">
                 Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.
             </p>
-            <p class="font-seriflux text-xs uppercase tracking-[0.25em] text-goldlight mb-4">
-                Wassalamu'alaikum Warahmatullahi Wabarakatuh
-            </p>
-            <p class="font-script text-4xl text-gold-gradient mb-6">
-                Firman & Qibtiyah
-            </p>
-            <p class="text-[11px] text-neutral-500">
-                05 Januari 2027 • Jombang, Jawa Timur
-            </p>
+            <p class="font-seriflux text-xs uppercase tracking-[0.25em] text-goldlight mb-4">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+            <p class="font-script text-4xl text-gold-gradient mb-6">Firman & Qibtiyah</p>
+            <p class="text-[11px] text-neutral-500">05 Januari 2027 • Jombang, Jawa Timur</p>
         </footer>
     </main>
 
-    <!-- ==================== BACKGROUND MUSIC PLAYER ==================== -->
-    <!-- Ganti URL src di script bagian atas jika ingin memakai file .mp3 pribadi -->
     <audio id="bg-music" loop preload="auto"></audio>
 
     <div class="fixed bottom-5 left-5 z-40">
-        <button id="btn-music-toggle" type="button" title="Putar / Jeda Musik: Duta Sholawat"
-                class="gold-card pl-2 pr-4 py-2 rounded-full flex items-center gap-2.5 shadow-2xl border border-goldmid/50 hover:border-goldlight transition cursor-pointer group">
+        <button id="btn-music-toggle" type="button" title="Putar / Jeda Musik: Duta Sholawat" class="gold-card pl-2 pr-4 py-2 rounded-full flex items-center gap-2.5 shadow-2xl border border-goldmid/50 hover:border-goldlight transition cursor-pointer group">
             <div id="music-vinyl" class="w-9 h-9 rounded-full bg-gradient-to-br from-goldlight via-goldmid to-golddark flex items-center justify-center text-obsidian shadow-inner shrink-0">
                 <i id="music-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
             </div>
@@ -453,19 +326,15 @@
         </button>
     </div>
 
-    <!-- ==================== FLOATING ACTION BUTTONS ==================== -->
-    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
-        <button id="btn-open-generator" title="Generate Nama & Link Tamu"
-                class="btn-gold px-4 py-3 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-2xl cursor-pointer">
+    <div id="admin-fab-wrapper" class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+        <button id="btn-open-generator" title="Generate Nama & Link Tamu" class="btn-gold px-4 py-3 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-2xl cursor-pointer">
             <i class="fa-solid fa-user-plus text-sm"></i>
             <span>Generate Nama Tamu</span>
         </button>
     </div>
 
-    <!-- ==================== GENERATOR NAMA & LINK TAMU MODAL ==================== -->
     <div id="generator-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="gold-card rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
-            <!-- Modal Header -->
             <div class="px-6 py-4 border-b border-goldmid/25 flex items-center justify-between bg-obsidian/60">
                 <div>
                     <h3 class="font-seriflux text-lg text-gold-gradient font-semibold">Generator Link & Nama Tamu</h3>
@@ -475,72 +344,58 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-
-            <!-- Modal Body -->
             <div class="p-6 overflow-y-auto space-y-5 flex-1">
                 <div>
                     <label for="guest-names-input" class="block text-xs font-semibold uppercase tracking-wider text-goldlight mb-1.5">
                         Masukkan Nama Tamu (Satu nama per baris untuk banyak tamu)
                     </label>
-                    <textarea id="guest-names-input" rows="4" placeholder="Contoh:&#10;Bapak Budi Santoso & Keluarga&#10;Mas Ahmad & Istri&#10;Rekan Kerja SDN Bandung"
-                              class="w-full bg-obsidian border border-goldmid/30 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-goldlight transition"></textarea>
-                    <p class="text-[11px] text-neutral-400 mt-1">
-                        Tips: Anda bisa menempelkan daftar nama dari Excel/Catatan sekaligus.
-                    </p>
+                    <textarea id="guest-names-input" rows="4" placeholder="Contoh:&#10;Bapak Budi Santoso & Keluarga&#10;Mas Ahmad & Istri&#10;Rekan Kerja SDN Bandung" class="w-full bg-obsidian border border-goldmid/30 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-goldlight transition"></textarea>
                 </div>
-
                 <div class="flex flex-wrap gap-2">
                     <button id="btn-generate-links" class="btn-gold px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        <span>Buat Link Undangan</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Buat Link Undangan</span>
                     </button>
                     <button id="btn-clear-generated" class="border border-goldmid/40 text-goldlight hover:bg-goldmid/10 px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider cursor-pointer transition">
                         Bersihkan
                     </button>
                 </div>
-
-                <!-- Generated Output List -->
-                <div id="generated-results" class="space-y-3 pt-2">
-                    <!-- Dynamic cards inserted here -->
-                </div>
+                <div id="generated-results" class="space-y-3 pt-2"></div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] hidden bg-charcoal border border-goldmid text-goldlight text-xs font-medium px-5 py-3 rounded-full shadow-2xl flex items-center gap-2">
         <i class="fa-solid fa-circle-check text-goldmid"></i>
         <span id="toast-text">Berhasil disalin!</span>
     </div>
 
-    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
         (function () {
             'use strict';
 
-            // Musik Latar URL (Ganti link di bawah ini dengan link langsung .mp3 pilihan Anda)
             const BG_MUSIC_URL = "./music1.mp3";
-
-            // Event Constants
+            const RSVP_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzwmvEebj8uVjYq_vn0s6vz123EyIye0VTSsQZO8Iyzz2SpdphHptQ24By3nWCjhBab/exec";
             const EVENT_TITLE = 'Pernikahan & Ngunduh Mantu - Firman & Qibtiyah';
             const EVENT_DATE_TEXT = 'Selasa, 05 Januari 2027';
             const EVENT_TIME_TEXT = 'Rilex (Santai / Sepanjang Hari)';
             const EVENT_LOCATION = 'Dsn. Sugihwaras 003/003 Ds. Bandung Kec. Diwek Kab. Jombang (Masjid At Taqwa Sugihwaras)';
             const TARGET_DATE = new Date('2027-01-05T08:00:00+07:00').getTime();
 
-            // DOM Elements
+            const params = new URLSearchParams(window.location.search);
+            const isAdmin = params.get('admin') === 'fq';
+            const adminFabWrapper = document.getElementById('admin-fab-wrapper');
+            if (adminFabWrapper) {
+                adminFabWrapper.style.display = isAdmin ? '' : 'none';
+            }
+
             const bgMusic = document.getElementById('bg-music');
             const btnMusicToggle = document.getElementById('btn-music-toggle');
             const musicVinyl = document.getElementById('music-vinyl');
             const musicIcon = document.getElementById('music-icon');
 
-            // Setup Audio Source
-            if (bgMusic && BG_MUSIC_URL) {
-                bgMusic.src = BG_MUSIC_URL;
-            }
+            if (bgMusic && BG_MUSIC_URL) bgMusic.src = BG_MUSIC_URL;
 
             let isMusicPlaying = false;
-
             function setMusicUI(playing) {
                 isMusicPlaying = playing;
                 if (playing) {
@@ -553,32 +408,16 @@
                     musicIcon.classList.add('fa-play', 'ml-0.5');
                 }
             }
-
             function playMusic() {
                 if (!bgMusic) return;
-                bgMusic.play().then(() => {
-                    setMusicUI(true);
-                }).catch(() => {
-                    // Browser autoplay policy atau sumber belum tersedia
-                    setMusicUI(false);
-                });
+                bgMusic.play().then(() => setMusicUI(true)).catch(() => setMusicUI(false));
             }
-
             btnMusicToggle.addEventListener('click', () => {
-                if (isMusicPlaying) {
-                    bgMusic.pause();
-                    setMusicUI(false);
-                } else {
-                    playMusic();
-                }
+                if (isMusicPlaying) { bgMusic.pause(); setMusicUI(false); } else { playMusic(); }
             });
 
-            // Copy Amplop Digital Buttons
             document.querySelectorAll('.btn-copy-gift').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const num = btn.getAttribute('data-copy');
-                    copyText(num, 'Nomor berhasil disalin!');
-                });
+                btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy'), 'Nomor berhasil disalin!'));
             });
 
             const coverScreen = document.getElementById('cover-screen');
@@ -589,8 +428,6 @@
             const wishesList = document.getElementById('wishes-list');
             const wishesCount = document.getElementById('wishes-count');
             const btnSaveCalendar = document.getElementById('btn-save-calendar');
-
-            // Generator Modal Elements
             const generatorModal = document.getElementById('generator-modal');
             const btnOpenGenerator = document.getElementById('btn-open-generator');
             const btnCloseGenerator = document.getElementById('btn-close-generator');
@@ -598,21 +435,16 @@
             const btnGenerateLinks = document.getElementById('btn-generate-links');
             const btnClearGenerated = document.getElementById('btn-clear-generated');
             const generatedResults = document.getElementById('generated-results');
-
-            // Toast Helper
             const toast = document.getElementById('toast');
             const toastText = document.getElementById('toast-text');
             let toastTimer;
+
             function showToast(message) {
                 toastText.textContent = message;
                 toast.classList.remove('hidden');
                 clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toast.classList.add('hidden');
-                }, 2600);
+                toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
             }
-
-            // Copy to Clipboard Helper (iFrame-safe)
             function copyText(text, successMsg) {
                 const textarea = document.createElement('textarea');
                 textarea.value = text;
@@ -620,36 +452,20 @@
                 textarea.style.opacity = '0';
                 document.body.appendChild(textarea);
                 textarea.select();
-                try {
-                    document.execCommand('copy');
-                    showToast(successMsg || 'Berhasil disalin!');
-                } catch (err) {
-                    showToast('Gagal menyalin, silakan salin manual.');
-                }
+                try { document.execCommand('copy'); showToast(successMsg || 'Berhasil disalin!'); }
+                catch (err) { showToast('Gagal menyalin, silakan salin manual.'); }
                 document.body.removeChild(textarea);
             }
-
-            // 1. Read URL Parameter ?to=...
             function getGuestNameFromURL() {
-                const params = new URLSearchParams(window.location.search);
                 const to = params.get('to');
-                if (to && to.trim() !== '') {
-                    return to.trim();
-                }
-                return null;
+                return to && to.trim() !== '' ? to.trim() : null;
             }
-
             function applyGuestName(name) {
-                const finalName = name || 'Tamu Undangan';
-                coverGuestName.textContent = finalName;
-                if (name) {
-                    rsvpNameInput.value = name;
-                }
+                coverGuestName.textContent = name || 'Tamu Undangan';
+                if (name) rsvpNameInput.value = name;
             }
-
             applyGuestName(getGuestNameFromURL());
 
-            // 2. Open Cover Screen
             btnOpenInvitation.addEventListener('click', () => {
                 coverScreen.classList.add('opened');
                 document.body.style.overflow = 'auto';
@@ -657,62 +473,36 @@
                 triggerScrollAnimations();
             });
 
-            // 3. Scroll Fade-Up Animations
             function triggerScrollAnimations() {
                 const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                        }
-                    });
+                    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
                 }, { threshold: 0.12 });
-
                 document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
             }
             triggerScrollAnimations();
 
-            // 4. Live Countdown Timer
             function updateCountdown() {
-                const now = new Date().getTime();
-                const distance = TARGET_DATE - now;
-
+                const distance = TARGET_DATE - new Date().getTime();
                 if (distance <= 0) {
-                    document.getElementById('cd-days').textContent = '00';
-                    document.getElementById('cd-hours').textContent = '00';
-                    document.getElementById('cd-minutes').textContent = '00';
-                    document.getElementById('cd-seconds').textContent = '00';
+                    ['cd-days', 'cd-hours', 'cd-minutes', 'cd-seconds'].forEach(id => document.getElementById(id).textContent = '00');
                     return;
                 }
-
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
-                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+                document.getElementById('cd-days').textContent = String(Math.floor(distance / 86400000)).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(Math.floor((distance % 86400000) / 3600000)).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(Math.floor((distance % 3600000) / 60000)).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(Math.floor((distance % 60000) / 1000)).padStart(2, '0');
             }
             updateCountdown();
             setInterval(updateCountdown, 1000);
 
-            // 5. Save to Calendar (.ics Download)
             btnSaveCalendar.addEventListener('click', () => {
                 const icsContent = [
-                    'BEGIN:VCALENDAR',
-                    'VERSION:2.0',
-                    'PRODID:-//Undangan Digital//Firman & Qibtiyah//ID',
-                    'BEGIN:VEVENT',
-                    'DTSTART:20270105T010000Z',
-                    'DTEND:20270105T090000Z',
+                    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Undangan Digital//Firman & Qibtiyah//ID',
+                    'BEGIN:VEVENT', 'DTSTART:20270105T010000Z', 'DTEND:20270105T090000Z',
                     'SUMMARY:' + EVENT_TITLE,
                     'DESCRIPTION:Acara Pernikahan & Ngunduh Mantu Firman Alifuddin, S.Pd. & Siti Mariatul Qibtiyah, S.Pd. Waktu: Rilex.',
-                    'LOCATION:' + EVENT_LOCATION,
-                    'END:VEVENT',
-                    'END:VCALENDAR'
+                    'LOCATION:' + EVENT_LOCATION, 'END:VEVENT', 'END:VCALENDAR'
                 ].join('\r\n');
-
                 const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
                 const link = document.createElement('a');
                 link.href = URL.createObjectURL(blob);
@@ -723,46 +513,23 @@
                 showToast('File kalender (.ics) berhasil diunduh!');
             });
 
-            // 6. RSVP & Wishes (localStorage persistence)
             const STORAGE_KEY = 'firman_qibtiyah_wishes_v1';
             const defaultWishes = [
-                {
-                    name: 'Keluarga Besar Sugihwaras',
-                    status: 'Hadir',
-                    message: 'Barakallahu lakuma wa baraka alaikuma wa jamaa bainakuma fii khair. Selamat menempuh hidup baru Firman & Qibtiyah!',
-                    time: 'Baru saja'
-                },
-                {
-                    name: 'Rekan Sejawat',
-                    status: 'Hadir',
-                    message: 'Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. InsyaAllah siap merapat!',
-                    time: 'Hari ini'
-                }
+                { name: 'Keluarga Besar Sugihwaras', status: 'Hadir', message: 'Barakallahu lakuma wa baraka alaikuma wa jamaa bainakuma fii khair. Selamat menempuh hidup baru Firman & Qibtiyah!', time: 'Baru saja' },
+                { name: 'Rekan Sejawat', status: 'Hadir', message: 'Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. InsyaAllah siap merapat!', time: 'Hari ini' }
             ];
-
             function loadWishes() {
-                try {
-                    const saved = localStorage.getItem(STORAGE_KEY);
-                    return saved ? JSON.parse(saved) : defaultWishes;
-                } catch (e) {
-                    return defaultWishes;
-                }
+                try { const saved = localStorage.getItem(STORAGE_KEY); return saved ? JSON.parse(saved) : defaultWishes; }
+                catch (e) { return defaultWishes; }
             }
-
             function saveWishes(list) {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-                } catch (e) {
-                    // ignore storage quota errors
-                }
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
             }
-
             function escapeHTML(str) {
                 const div = document.createElement('div');
                 div.textContent = str;
                 return div.innerHTML;
             }
-
             function renderWishes() {
                 const wishes = loadWishes();
                 wishesCount.textContent = wishes.length;
@@ -772,7 +539,6 @@
                         : w.status === 'Masih Ragu'
                             ? 'bg-amber-900/60 text-amber-300 border-amber-500/40'
                             : 'bg-rose-900/60 text-rose-300 border-rose-500/40';
-
                     return `
                         <div class="bg-obsidian/80 border border-goldmid/20 rounded-2xl p-4">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
@@ -785,63 +551,44 @@
                     `;
                 }).join('');
             }
-
             renderWishes();
 
-const RSVP_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzwmvEebj8uVjYq_vn0s6vz123EyIye0VTSsQZO8Iyzz2SpdphHptQ24By3nWCjhBab/exec";
+            rsvpForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = rsvpNameInput.value.trim();
+                const status = document.getElementById('rsvp-status').value;
+                const message = document.getElementById('rsvp-message').value.trim();
+                if (!name || !message) return;
 
-rsvpForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const name = rsvpNameInput.value.trim();
-    const status = document.getElementById('rsvp-status').value;
-    const message = document.getElementById('rsvp-message').value.trim();
+                const wishes = loadWishes();
+                wishes.unshift({ name, status, message, time: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) });
+                saveWishes(wishes);
+                renderWishes();
 
-    if (!name || !message) return;
+                try {
+                    await fetch(RSVP_WEB_APP_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({ nama: name, kehadiran: status, ucapan: message })
+                    });
+                } catch (err) {
+                    console.error("Gagal kirim ke Sheet:", err);
+                }
 
-    const wishes = loadWishes();
-    wishes.unshift({
-        name,
-        status,
-        message,
-        time: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
-    });
-    saveWishes(wishes);
-    renderWishes();
-
-    try {
-        await fetch(RSVP_WEB_APP_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-                nama: name,
-                kehadiran: status,
-                ucapan: message
-            })
-        });
-    } catch (err) {
-        console.error("Gagal kirim ke Sheet:", err);
-    }
-
-    rsvpForm.reset();
-    if (getGuestNameFromURL()) {
-        rsvpNameInput.value = getGuestNameFromURL();
-    }
-    showToast('Terima kasih! Ucapan & konfirmasi Anda tersimpan.');
-});
+                rsvpForm.reset();
+                if (getGuestNameFromURL()) rsvpNameInput.value = getGuestNameFromURL();
+                showToast('Terima kasih! Ucapan & konfirmasi Anda tersimpan.');
             });
 
-            // 7. Generator Nama & Link Tamu Logic
             btnOpenGenerator.addEventListener('click', () => {
                 generatorModal.classList.remove('hidden');
                 generatorModal.classList.add('flex');
             });
-
             btnCloseGenerator.addEventListener('click', () => {
                 generatorModal.classList.add('hidden');
                 generatorModal.classList.remove('flex');
             });
-
             generatorModal.addEventListener('click', (e) => {
                 if (e.target === generatorModal) {
                     generatorModal.classList.add('hidden');
@@ -853,27 +600,13 @@ rsvpForm.addEventListener('submit', async (e) => {
                 const base = window.location.href.split('?')[0].split('#')[0];
                 return `${base}?to=${encodeURIComponent(guestName)}`;
             }
-
             function buildWhatsAppMessage(guestName, url) {
-                return `Assalamu'alaikum Wr. Wb.\n\n` +
-                    `Kepada Yth.\n*${guestName}*\n\n` +
-                    `Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara *Pernikahan & Ngunduh Mantu* kami:\n\n` +
-                    `• Mempelai: *Firman Alifuddin, S.Pd.* & *Siti Mariatul Qibtiyah, S.Pd.*\n` +
-                    `• Hari/Tanggal: *${EVENT_DATE_TEXT}*\n` +
-                    `• Waktu: *${EVENT_TIME_TEXT}*\n` +
-                    `• Lokasi: ${EVENT_LOCATION}\n\n` +
-                    `Berikut link undangan digital kami:\n${url}\n\n` +
-                    `Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.\n\n` +
-                    `Wassalamu'alaikum Wr. Wb.\n_Firman & Qibtiyah_`;
+                return `Assalamu'alaikum Wr. Wb.\n\nKepada Yth.\n*${guestName}*\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara *Pernikahan & Ngunduh Mantu* kami:\n\n• Mempelai: *Firman Alifuddin, S.Pd.* & *Siti Mariatul Qibtiyah, S.Pd.*\n• Hari/Tanggal: *${EVENT_DATE_TEXT}*\n• Waktu: *${EVENT_TIME_TEXT}*\n• Lokasi: ${EVENT_LOCATION}\n\nBerikut link undangan digital kami:\n${url}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.\n\nWassalamu'alaikum Wr. Wb.\n_Firman & Qibtiyah_`;
             }
 
             btnGenerateLinks.addEventListener('click', () => {
                 const raw = guestNamesInput.value.trim();
-                if (!raw) {
-                    showToast('Masukkan minimal satu nama tamu dulu ya!');
-                    return;
-                }
-
+                if (!raw) { showToast('Masukkan minimal satu nama tamu dulu ya!'); return; }
                 const names = raw.split('\n').map(n => n.trim()).filter(Boolean);
                 generatedResults.innerHTML = '';
 
@@ -881,7 +614,6 @@ rsvpForm.addEventListener('submit', async (e) => {
                     const link = buildInviteUrl(guestName);
                     const waMsg = buildWhatsAppMessage(guestName, link);
                     const waUrl = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
-
                     const card = document.createElement('div');
                     card.className = 'bg-obsidian/80 border border-goldmid/30 rounded-2xl p-4 space-y-3';
                     card.innerHTML = `
@@ -894,9 +626,7 @@ rsvpForm.addEventListener('submit', async (e) => {
                                 <i class="fa-regular fa-eye mr-1"></i>Preview Cover
                             </button>
                         </div>
-                        <div class="bg-charcoal border border-goldmid/15 rounded-xl px-3 py-2 text-[11px] text-neutral-300 break-all font-mono">
-                            ${escapeHTML(link)}
-                        </div>
+                        <div class="bg-charcoal border border-goldmid/15 rounded-xl px-3 py-2 text-[11px] text-neutral-300 break-all font-mono">${escapeHTML(link)}</div>
                         <div class="flex flex-wrap gap-2">
                             <button class="btn-copy-link bg-goldmid/20 hover:bg-goldmid/30 border border-goldmid/40 text-goldlight text-xs font-medium px-3 py-2 rounded-lg cursor-pointer transition flex items-center gap-1.5">
                                 <i class="fa-regular fa-copy"></i> Salin Link
@@ -904,19 +634,13 @@ rsvpForm.addEventListener('submit', async (e) => {
                             <button class="btn-copy-wa bg-goldmid/20 hover:bg-goldmid/30 border border-goldmid/40 text-goldlight text-xs font-medium px-3 py-2 rounded-lg cursor-pointer transition flex items-center gap-1.5">
                                 <i class="fa-regular fa-message"></i> Salin Pesan WA
                             </button>
-                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
-                               class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
                                 <i class="fa-brands fa-whatsapp text-sm"></i> Kirim via WA
                             </a>
                         </div>
                     `;
-
-                    card.querySelector('.btn-copy-link').addEventListener('click', () => {
-                        copyText(link, `Link untuk "${guestName}" berhasil disalin!`);
-                    });
-                    card.querySelector('.btn-copy-wa').addEventListener('click', () => {
-                        copyText(waMsg, `Pesan WA untuk "${guestName}" berhasil disalin!`);
-                    });
+                    card.querySelector('.btn-copy-link').addEventListener('click', () => copyText(link, `Link untuk "${guestName}" berhasil disalin!`));
+                    card.querySelector('.btn-copy-wa').addEventListener('click', () => copyText(waMsg, `Pesan WA untuk "${guestName}" berhasil disalin!`));
                     card.querySelector('.btn-preview-cover').addEventListener('click', () => {
                         applyGuestName(guestName);
                         generatorModal.classList.add('hidden');
@@ -924,10 +648,8 @@ rsvpForm.addEventListener('submit', async (e) => {
                         coverScreen.classList.remove('opened');
                         showToast(`Preview cover sebagai: ${guestName}`);
                     });
-
                     generatedResults.appendChild(card);
                 });
-
                 showToast(`${names.length} link undangan berhasil dibuat!`);
             });
 
@@ -937,20 +659,5 @@ rsvpForm.addEventListener('submit', async (e) => {
             });
         })();
     </script>
-    <script>
-  (function () {
-    const params = new URLSearchParams(window.location.search);
-    const isAdmin = params.get("admin") === "fq";
-    const genBtn =
-      document.getElementById("btn-open-generator") ||
-      document.querySelector('[title*="Generate Nama"]');
-    const genWrapper = genBtn ? genBtn.closest(".fixed") || genBtn : null;
-
-    if (genWrapper && !isAdmin) {
-      genWrapper.style.display = "none";
-    }
-  })();
-</script>
-
 </body>
 </html>
