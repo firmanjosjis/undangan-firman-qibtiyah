@@ -374,7 +374,7 @@
             'use strict';
 
             const BG_MUSIC_URL = "./music1.mp3";
-            const RSVP_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzwmvEebj8uVjYq_vn0s6vz123EyIye0VTSsQZO8Iyzz2SpdphHptQ24By3nWCjhBab/exec";
+            const RSVP_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw4TlZOLEErlR1fHd48JN4GE5w4hAFIbm8yGkf3sqiIeHcI7kYPu7CrOexxH_JvTDjF/exec;
             const EVENT_TITLE = 'Pernikahan & Ngunduh Mantu - Firman & Qibtiyah';
             const EVENT_DATE_TEXT = 'Selasa, 05 Januari 2027';
             const EVENT_TIME_TEXT = 'Rilex (Santai / Sepanjang Hari)';
@@ -575,7 +575,34 @@ function renderWishes() {
     }).join('');
 }
             renderWishes();
+async function syncWishesFromSheet() {
+    if (typeof RSVP_WEB_APP_URL === 'undefined' || !RSVP_WEB_APP_URL) return;
+
+    try {
+        const res = await fetch(RSVP_WEB_APP_URL, { cache: 'no-store' });
+        if (!res.ok) return;
+
+        const payload = await res.json();
+        if (payload.status !== 'ok' || !Array.isArray(payload.data)) return;
+
+        const mapped = payload.data
+            .map((row) => ({
+                name: String(row.nama || '').trim(),
+                attendance: String(row.kehadiran || '').trim(),
+                message: String(row.ucapan || '').trim(),
+                time: row.waktu || ''
+            }))
+            .filter((item) => item.name || item.message);
+
+        saveWishes(mapped);
+        renderWishes();
+    } catch (err) {
+        // Tetap pakai cache localStorage kalau jaringan gagal / offline
+    }
+}
+
 renderWishes();
+syncWishesFromSheet();
 
 wishesList.addEventListener('click', (e) => {
     const btn = e.target.closest('.btn-delete-wish');
@@ -592,6 +619,7 @@ wishesList.addEventListener('click', (e) => {
         showToast('Ucapan berhasil dihapus.');
     }
 });
+
 
             rsvpForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
