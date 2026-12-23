@@ -609,25 +609,24 @@ syncWishesFromSheet();
     }
 }
 
-renderWishes();
-syncWishesFromSheet();
+            renderWishes();
+            syncWishesFromSheet();
 
-wishesList.addEventListener('click', (e) => {
-    const btn = e.target.closest('.btn-delete-wish');
-    if (!btn || !isAdmin) return;
+            wishesList.addEventListener('click', (e) => {
+                const btn = e.target.closest('.btn-delete-wish');
+                if (!btn || !isAdmin) return;
 
-    const idx = Number(btn.getAttribute('data-delete-wish'));
-    const wishes = loadWishes();
-    if (Number.isNaN(idx) || !wishes[idx]) return;
+                const idx = Number(btn.getAttribute('data-delete-wish'));
+                const wishes = loadWishes();
+                if (Number.isNaN(idx) || !wishes[idx]) return;
 
-    if (confirm(`Hapus ucapan dari "${wishes[idx].name}" di browser ini?`)) {
-        wishes.splice(idx, 1);
-        saveWishes(wishes);
-        renderWishes();
-        showToast('Ucapan berhasil dihapus.');
-    }
-});
-
+                if (confirm(`Hapus ucapan dari "${wishes[idx].name}" di browser ini?`)) {
+                    wishes.splice(idx, 1);
+                    saveWishes(wishes);
+                    renderWishes();
+                    showToast('Ucapan berhasil dihapus.');
+                }
+            });
 
             rsvpForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
