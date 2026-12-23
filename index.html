@@ -918,5 +918,20 @@
             });
         })();
     </script>
+    <script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const isAdmin = params.get("admin") === "fq";
+    const genBtn =
+      document.getElementById("btn-open-generator") ||
+      document.querySelector('[title*="Generate Nama"]');
+    const genWrapper = genBtn ? genBtn.closest(".fixed") || genBtn : null;
+
+    if (genWrapper && !isAdmin) {
+      genWrapper.style.display = "none";
+    }
+  })();
+</script>
+
 </body>
 </html>
