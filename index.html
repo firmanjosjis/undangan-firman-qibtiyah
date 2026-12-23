@@ -374,7 +374,7 @@
             'use strict';
 
             const BG_MUSIC_URL = "./music1.mp3";
-            const RSVP_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw4TlZOLEErlR1fHd48JN4GE5w4hAFIbm8yGkf3sqiIeHcI7kYPu7CrOexxH_JvTDjF/exec;
+            const RSVP_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw4TlZOLEErlR1fHd48JN4GE5w4hAFIbm8yGkf3sqiIeHcI7kYPu7CrOexxH_JvTDjF/exec";
             const EVENT_TITLE = 'Pernikahan & Ngunduh Mantu - Firman & Qibtiyah';
             const EVENT_DATE_TEXT = 'Selasa, 05 Januari 2027';
             const EVENT_TIME_TEXT = 'Rilex (Santai / Sepanjang Hari)';
@@ -588,7 +588,7 @@ async function syncWishesFromSheet() {
         const mapped = payload.data
             .map((row) => ({
                 name: String(row.nama || '').trim(),
-                attendance: String(row.kehadiran || '').trim(),
+                status: String(row.kehadiran || '').trim(),
                 message: String(row.ucapan || '').trim(),
                 time: row.waktu || ''
             }))
@@ -596,6 +596,14 @@ async function syncWishesFromSheet() {
 
         saveWishes(mapped);
         renderWishes();
+    } catch (err) {
+        // Tetap pakai cache localStorage kalau jaringan gagal / offline
+    }
+}
+
+renderWishes();
+syncWishesFromSheet();
+
     } catch (err) {
         // Tetap pakai cache localStorage kalau jaringan gagal / offline
     }
