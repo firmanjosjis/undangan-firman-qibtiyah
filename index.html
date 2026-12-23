@@ -788,28 +788,47 @@
 
             renderWishes();
 
-            rsvpForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const name = rsvpNameInput.value.trim();
-                const status = document.getElementById('rsvp-status').value;
-                const message = document.getElementById('rsvp-message').value.trim();
+const RSVP_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzwmvEebj8uVjYq_vn0s6vz123EyIye0VTSsQZO8Iyzz2SpdphHptQ24By3nWCjhBab/exec";
 
-                if (!name || !message) return;
+rsvpForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = rsvpNameInput.value.trim();
+    const status = document.getElementById('rsvp-status').value;
+    const message = document.getElementById('rsvp-message').value.trim();
 
-                const wishes = loadWishes();
-                wishes.unshift({
-                    name,
-                    status,
-                    message,
-                    time: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
-                });
-                saveWishes(wishes);
-                renderWishes();
-                rsvpForm.reset();
-                if (getGuestNameFromURL()) {
-                    rsvpNameInput.value = getGuestNameFromURL();
-                }
-                showToast('Terima kasih! Ucapan & konfirmasi Anda tersimpan.');
+    if (!name || !message) return;
+
+    const wishes = loadWishes();
+    wishes.unshift({
+        name,
+        status,
+        message,
+        time: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+    });
+    saveWishes(wishes);
+    renderWishes();
+
+    try {
+        await fetch(RSVP_WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+                nama: name,
+                kehadiran: status,
+                ucapan: message
+            })
+        });
+    } catch (err) {
+        console.error("Gagal kirim ke Sheet:", err);
+    }
+
+    rsvpForm.reset();
+    if (getGuestNameFromURL()) {
+        rsvpNameInput.value = getGuestNameFromURL();
+    }
+    showToast('Terima kasih! Ucapan & konfirmasi Anda tersimpan.');
+});
             });
 
             // 7. Generator Nama & Link Tamu Logic
