@@ -386,6 +386,21 @@
             const adminFabWrapper = document.getElementById('admin-fab-wrapper');
             if (adminFabWrapper) {
                 adminFabWrapper.style.display = isAdmin ? '' : 'none';
+                            if (isAdmin && adminFabWrapper) {
+                const btnResetWishes = document.createElement('button');
+                btnResetWishes.type = 'button';
+                btnResetWishes.innerHTML = '<i class="fa-solid fa-rotate-left text-xs"></i> <span>Reset Ucapan</span>';
+                btnResetWishes.className = 'bg-charcoal border border-goldmid/50 hover:bg-obsidian text-goldlight px-4 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-wider shadow-xl flex items-center gap-2 cursor-pointer transition';
+                btnResetWishes.addEventListener('click', () => {
+                    if (confirm('Yakin mau reset cache ucapan di browser ini?')) {
+                        localStorage.removeItem('firman_qibtiyah_wishes_v1');
+                        renderWishes();
+                        showToast('Cache ucapan berhasil direset.');
+                    }
+                });
+                adminFabWrapper.prepend(btnResetWishes);
+            }
+
             }
 
             const bgMusic = document.getElementById('bg-music');
