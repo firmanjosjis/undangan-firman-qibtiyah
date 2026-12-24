@@ -266,6 +266,20 @@
                 </div>
             </div>
         </section>
+        <section class="gold-card rounded-3xl p-6 sm:p-10 text-center my-8 fade-up">
+            <p class="font-seriflux tracking-[0.25em] text-xs uppercase text-goldmid mb-2">Lokasi Acara</p>
+            <h3 class="font-script text-4xl sm:text-5xl text-gold-gradient mb-3">Peta & Penunjuk Arah</h3>
+            <p class="text-xs sm:text-sm text-neutral-300 max-w-md mx-auto leading-relaxed mb-2">
+                Selasa, 05 Januari 2027 • Rilex (Santai / Sepanjang Hari)
+            </p>
+            <p class="text-xs sm:text-sm text-goldlight font-medium max-w-lg mx-auto leading-relaxed mb-6">
+                Dsn. Sugihwaras 003/003 Ds. Bandung Kec. Diwek Kab. Jombang (Masjid At Taqwa Sugihwaras)
+            </p>
+            <a id="btn-open-maps" href="https://maps.app.goo.gl/EBiR3x1ttpDn9wj38" target="_blank" rel="noopener noreferrer" class="btn-gold text-xs sm:text-sm font-semibold tracking-wider uppercase px-6 py-3 rounded-full inline-flex items-center gap-2">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Buka Google Maps</span>
+            </a>
+        </section>
 
         <section class="gold-card rounded-3xl p-6 sm:p-10 my-8 fade-up">
             <div class="text-center mb-6">
@@ -379,7 +393,12 @@
             const EVENT_DATE_TEXT = 'Selasa, 05 Januari 2027';
             const EVENT_TIME_TEXT = 'Rilex (Santai / Sepanjang Hari)';
             const EVENT_LOCATION = 'Dsn. Sugihwaras 003/003 Ds. Bandung Kec. Diwek Kab. Jombang (Masjid At Taqwa Sugihwaras)';
+            const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/EBiR3x1ttpDn9wj38';    
+
             const TARGET_DATE = new Date('2027-01-05T08:00:00+07:00').getTime();
+            const btnOpenMaps = document.getElementById('btn-open-maps');
+            if (btnOpenMaps) btnOpenMaps.href = GOOGLE_MAPS_URL;
+
 
             const params = new URLSearchParams(window.location.search);
             const isAdmin = params.get('admin') === 'fq';
